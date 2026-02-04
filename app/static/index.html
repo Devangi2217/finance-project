@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Credit Fraud Detection</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Fraud Risk Intelligence</p>
+          <h1>Credit Fraud Detection</h1>
+          <p class="subhead">
+            Score single transactions in real time or upload a CSV for batch scoring.
+          </p>
+        </div>
+        <div class="card stats">
+          <h3>Model Status</h3>
+          <p id="model-status">Loading…</p>
+          <p class="muted">Train a model before scoring.</p>
+        </div>
+      </header>
+
+      <section class="grid">
+        <div class="card">
+          <h2>Real-time Scoring</h2>
+          <p class="muted">
+            Paste a JSON object with keys matching the feature names.
+          </p>
+          <textarea id="single-json" rows="12" spellcheck="false"></textarea>
+          <div class="row">
+            <label>
+              Threshold
+              <input id="single-threshold" type="number" min="0" max="1" step="0.01" value="0.5" />
+            </label>
+            <button id="single-score">Score</button>
+          </div>
+          <pre id="single-result" class="result"></pre>
+        </div>
+
+        <div class="card">
+          <h2>Batch Scoring</h2>
+          <p class="muted">Upload a CSV containing the same feature columns.</p>
+          <input id="batch-file" type="file" accept=".csv" />
+          <div class="row">
+            <label>
+              Threshold
+              <input id="batch-threshold" type="number" min="0" max="1" step="0.01" value="0.5" />
+            </label>
+            <button id="batch-score">Score Batch</button>
+            <button id="batch-download" class="ghost" disabled>Download CSV</button>
+          </div>
+          <pre id="batch-result" class="result"></pre>
+        </div>
+      </section>
+
+      <section class="card viz">
+        <h2>Visualization</h2>
+        <p class="muted">Upload a scored CSV (columns: score, label) to render charts.</p>
+        <p id="viz-status" class="muted"></p>
+        <div class="row">
+          <input id="viz-file" type="file" accept=".csv" />
+          <button id="viz-render">Render Charts</button>
+        </div>
+        <div class="viz-grid">
+          <div>
+            <h3>Score Distribution</h3>
+            <canvas id="score-chart" width="520" height="280"></canvas>
+          </div>
+          <div>
+            <h3>Fraud vs Non‑Fraud</h3>
+            <canvas id="label-chart" width="520" height="280"></canvas>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
